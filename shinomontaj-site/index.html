@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шиномонтаж Online - Запись без очереди</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="wheel-icon">🛞</div>
+                <div class="logo-text">
+                    <span>Шиномонтаж</span>
+                    <span class="logo-accent">Online</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#how-it-works">Как работает</a>
+                <a href="partner.html" class="btn-partner">Стать партнером</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-highlight">Шиномонтаж</span>
+                    без очереди
+                </h1>
+                <p class="hero-subtitle">Выберите тип шиномонтажа и забронируйте время онлайн</p>
+                
+                <div class="service-type-selector">
+                    <div class="service-type active" data-type="light">
+                        <div class="service-icon">🚗</div>
+                        <h3>Легковой</h3>
+                        <p>Легковые автомобили R12-R24</p>
+                    </div>
+                    <div class="service-type" data-type="heavy">
+                        <div class="service-icon">🚚</div>
+                        <h3>Грузовой</h3>
+                        <p>Грузовики, спецтехника</p>
+                    </div>
+                </div>
+
+                <div class="quick-booking" id="quick-booking-light">
+                    <h3>Быстрая запись на легковой шиномонтаж</h3>
+                    <div class="booking-form-simple">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Колеса для замены</label>
+                                <select id="wheel-count">
+                                    <option value="1">1 колесо (15-20 мин)</option>
+                                    <option value="2">2 колеса (25-35 мин)</option>
+                                    <option value="4" selected>4 колеса (45-60 мин)</option>
+                                    <option value="5">5 колес (60-75 мин)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Диаметр дисков</label>
+                                <select id="wheel-diameter">
+                                    <option value="R12-R14">R12-R14</option>
+                                    <option value="R15-R16">R15-R16</option>
+                                    <option value="R17-R18" selected>R17-R18</option>
+                                    <option value="R19-R20">R19-R20</option>
+                                    <option value="R21-R24">R21-R24</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Ваш телефон для связи</label>
+                            <input type="tel" id="quick-phone" placeholder="‪+7 (999) 123-45-67‬">
+                        </div>
+                        <button class="btn-quick-book" onclick="quickBook()">
+                            📞 Позвоните мне для уточнения деталей
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quick-booking" id="quick-booking-heavy" style="display: none;">
+                    <h3>Запись на грузовой шиномонтаж</h3>
+                    <div class="booking-form-simple">
+                        <div class="form-group">
+                            <label>Тип техники</label>
+                            <select id="vehicle-type">
+                                <option value="truck">Грузовик</option>
+                                <option value="bus">Автобус</option>
+                                <option value="tractor">Трактор</option>
+                                <option value="excavator">Экскаватор</option>
+                                <option value="other">Другая техника</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Количество колес</label>
+                                <input type="number" id="heavy-wheel-count" min="1" max="20" value="4">
+                            </div>
+                            <div class="form-group">
+                                <label>Размер шин</label>
+                                <input type="text" id="tire-size" placeholder="Например: 10.00-20">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Ваш телефон</label>
+                            <input type="tel" id="heavy-phone" placeholder="+7 (999) 123-45-67">
+                        </div>
+                        <button class="btn-quick-book" onclick="quickBookHeavy()">
+                            📞 Рассчитать время и стоимость
+                        </button>
+                    </div>
+                </div>
+
+                <div class="popular-cities">
+                    <h3>Или выберите город для поиска шиномонтажей:</h3>
+                    <div class="cities-tags">
+                        <!-- Список городов как раньше -->
+                        <a href="map.html?city=Москва&type=light" class="city-tag has-shops">Москва</a>
+                        <a href="map.html?city=Санкт-Петербург&type=light" class="city-tag has-shops">Санкт-Петербург</a>
+                        <!-- ... остальные города -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Переключение между легковым и грузовым
+        document.querySelectorAll('.service-type').forEach(type => {
+            type.addEventListener('click', function() {
+                document.querySelectorAll('.service-type').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const serviceType = this.getAttribute('data-type');
+                document.getElementById('quick-booking-light').style.display = 
+                    serviceType === 'light' ? 'block' : 'none';
+                document.getElementById('quick-booking-heavy').style.display = 
+                    serviceType === 'heavy' ? 'block' : 'none';
+            });
+        });
+
+        function quickBook() {
+            const phone = document.getElementById('quick-phone').value;
+            const wheels = document.getElementById('wheel-count').value;
+            const diameter = document.getElementById('wheel-diameter').value;
+            
+            if (!phone) {
+                alert('Пожалуйста, введите ваш телефон');
+                return;
+            }
+            
+            alert(Спасибо! Мы перезвоним вам на номер ${phone} для уточнения деталей по замене ${wheels} колес размера ${diameter});
+            // Здесь будет отправка данных на сервер
+        }
+
+        function quickBookHeavy() {
+            const phone = document.getElementById('heavy-phone').value;
+            const vehicle = document.getElementById('vehicle-type').value;
+            const wheels = document.getElementById('heavy-wheel-count').value;
+            const size = document.getElementById('tire-size').value;
+            
+            if (!phone || !size) {
+                alert('Пожалуйста, заполните все поля');
+                return;
+            }
+            
+            // Расчет времени для грузовой техники
+            const timeEstimate = calculateHeavyTime(vehicle, wheels, size);
+            alert(Спасибо! Мы перезвоним вам на номер ${phone} для расчета точного времени (примерно ${timeEstimate}) и стоимости для ${vehicle}, ${wheels} колес размера ${size});
+        }
+
+        function calculateHeavyTime(vehicle, wheels, size) {
+            // Базовая логика расчета времени
+            const baseTimes = {
+                'truck': 30, // минут на одно колесо
+                'bus': 25,
+                'tractor': 40,
+                'excavator': 45,
+                'other': 35
+            };
+            
+            const baseTime = baseTimes[vehicle] || 30;
+            const totalMinutes = baseTime * wheels;
+            const hours = Math.floor(totalMinutes / 60);
+            const minutes = totalMinutes % 60;
+            
+            if (hours > 0) {
+                return ${hours} ч ${minutes} мин;
+            }
+            return ${minutes} мин;
+        }
+    </script>
+</body>
+</html>

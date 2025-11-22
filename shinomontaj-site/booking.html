@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронирование - Шиномонтаж Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="wheel-icon">🛞</div>
+                <div class="logo-text">
+                    <span>Шиномонтаж</span>
+                    <span class="logo-accent">Online</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-steps">
+                <div class="step active">1. Данные брони</div>
+                <div class="step">2. Оплата</div>
+                <div class="step">3. Подтверждение</div>
+            </div>
+
+            <div class="booking-content">
+                <div class="booking-summary">
+                    <h2>Детали бронирования</h2>
+                    <div class="summary-card">
+                        <div class="summary-item">
+                            <strong>Шиномонтаж:</strong>
+                            <span id="summary-shop">Шиномонтаж "Вилгуд"</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Услуга:</strong>
+                            <span id="summary-service">Комплексный шиномонтаж R17</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Дата и время:</strong>
+                            <span id="summary-datetime">15 января, 13:15</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Продолжительность:</strong>
+                            <span id="summary-duration">45 минут</span>
+                        </div>
+                        <div class="summary-item price">
+                            <strong>Стоимость услуги:</strong>
+                            <span id="summary-service-price">1900₽</span>
+                        </div>
+                        <div class="summary-item price">
+                            <strong>Бронь на сайте:</strong>
+                            <span>100₽</span>
+                        </div>
+                        <div class="summary-item total">
+                            <strong>Итого к оплате:</strong>
+                            <span>2000₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-form-container">
+                    <h2>Ваши данные</h2>
+                    <form class="booking-form" id="bookingForm">
+                        <div class="form-group">
+                            <label>Имя *</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон *</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Марка и модель автомобиля</label>
+                            <input type="text" name="car" placeholder="Например: Toyota Camry">
+                        </div>
+                        <div class="form-group">
+                            <label>Диаметр дисков</label>
+                            <select name="wheel_size">
+                                <option value="">Выберите диаметр</option>
+                                <option value="R12">R12</option>
+                                <option value="R13">R13</option>
+                                <option value="R14">R14</option>
+                                <option value="R15">R15</option>
+                                <option value="R16">R16</option>
+                                <option value="R17">R17</option>
+                                <option value="R18">R18</option>
+                                <option value="R19">R19</option>
+                                <option value="R20">R20</option>
+                                <option value="R21">R21</option>
+                                <option value="R22">R22</option>
+                                <option value="R23">R23</option>
+                                <option value="R24">R24</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Комментарий</label>
+                            <textarea name="comment" placeholder="Дополнительные пожелания..."></textarea>
+                        </div>
+                        
+                        <button type="button" class="btn-payment" onclick="processPayment()">
+                            💳 Оплатить бронь 100₽
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно успешной оплаты -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">✅</div>
+            <h2>Бронь подтверждена!</h2>
+            <div class="success-details">
+                <p><strong>Шиномонтаж:</strong> <span id="success-shop">Шиномонтаж "Вилгуд"</span></p>
+                <p><strong>Дата и время:</strong> <span id="success-datetime">15 января, 13:15</span></p>
+                <p><strong>Адрес:</strong> <span id="success-address">ул. Тверская, 15</span></p>
+                <p><strong>Телефон:</strong> <span id="success-phone">+7 (999) 123-45-67</span></p>
+            </div>
+            
+            <div class="booking-code">
+                <strong>Код бронирования:</strong>
+                <div class="code">A7B9C2</div>
+            </div>
+
+            <div class="rating-section">
+                <h3>Оцените качество услуги после визита</h3>
+                <form name="rating" netlify class="rating-form">
+                    <input type="hidden" name="booking_code" value="A7B9C2">
+                    <input type="hidden" name="shop_id" value="1">
+                    
+                    <div class="rating-criteria">
+                        <div class="criterion">
+                            <label>Качество работы</label>
+                            <div class="stars" data-criterion="quality">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Скорость обслуживания</label>
+                            <div class="stars" data-criterion="speed">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Вежливость персонала</label>
+                            <div class="stars" data-criterion="politeness">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Чистота помещения</label>
+                            <div class="stars" data-criterion="cleanliness">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </div>
+                        
+                        <div class="criterion">
+                            <label>Соотношение цена/качество</label>
+                            <div class="stars" data-criterion="value">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ваш отзыв</label>
+                        <textarea name="review" placeholder="Поделитесь вашими впечатлениями..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ваше имя (необязательно)</label>
+                        <input type="text" name="reviewer_name">
+                    </div>
+
+                    <button type="submit" class="btn-submit-rating">
+                        Отправить оценку
+                    </button>
+                </form>
+            </div>
+
+            <div class="success-actions">
+                <button class="btn-print" onclick="window.print()">🖨 Распечатать</button>
+                <button class="btn-calendar" onclick="addToCalendar()">📅 Добавить в календарь</button>
+                <a href="index.html" class="btn-home">🏠 На главную</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Данные из URL параметров
+        let bookingData = {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            bookingData = {
+                service: urlParams.get('service'),
+                date: urlParams.get('date'),
+                time: urlParams.get('time'),
+                shop: urlParams.get('shop')
+            };
+
+            // Заполняем данные в форме
+            updateBookingSummary();
+            setupStarRating();
+        });
+
+        function updateBookingSummary() {
+            // Здесь будут реальные данные из базы
+            const serviceMap = {
+                'complex_r13': { name: 'Комплексный шиномонтаж R13', duration: '45 мин', price: '1400₽' },
+                'complex_r14': { name: 'Комплексный шиномонтаж R14', duration: '45 мин', price: '1500₽' },
+                'complex_r15': { name: 'Комплексный шиномонтаж R15', duration: '45 мин', price: '1600₽' },
+                'complex_r16': { name: 'Комплексный шиномонтаж R16', duration: '45 мин', price: '1700₽' },
+                'complex_r17': { name: 'Комплексный шиномонтаж R17', duration: '45 мин', price: '1900₽' },
+                'complex_r18': { name: 'Комплексный шиномонтаж R18', duration: '45 мин', price: '2100₽' },
+                'puncture_repair': { name: 'Ремонт прокола', duration: '15 мин', price: '500₽' }
+            };
+
+            const service = serviceMap[bookingData.service] || serviceMap['complex_r17'];
+            
+            document.getElementById('summary-service').textContent = service.name;
+            document.getElementById('summary-duration').textContent = service.duration;
+            document.getElementById('summary-service-price').textContent = service.price;
+            document.getElementById('summary-datetime').textContent = ${bookingData.date}, ${bookingData.time};
+        }
+
+        function processPayment() {
+            // В реальном приложении здесь была бы интеграция с платежной системой
+            const form = document.getElementById('bookingForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Показываем модальное окно успеха
+            document.getElementById('success-modal').style.display = 'block';
+            
+            // Обновляем данные в модальном окне
+            document.getElementById('success-datetime').textContent = 
+                document.getElementById('summary-datetime').textContent;
+        }
+
+        function setupStarRating() {
+            // Обработка звезд рейтинга
+            document.querySelectorAll('.star').forEach(star => {
+                star.addEventListener('click', function() {
+                    const starsContainer = this.parentElement;
+                    const rating = this.getAttribute('data-value');
+                    const criterion = starsContainer.getAttribute('data-criterion');
+                    
+                    // Подсвечиваем звезды
+                    starsContainer.querySelectorAll('.star').forEach(s => {
+                        if (s.getAttribute('data-value') <= rating) {
+                            s.classList.add('active');
+                        } else {
+                            s.classList.remove('active');
+                        }
+                    });
+                    
+                    // Сохраняем оценку в скрытое поле
+                    let hiddenInput = starsContainer.parentElement.querySelector('input[type="hidden"]');
+                    if (!hiddenInput) {
+                        hiddenInput = document.createElement('input');
+                        hiddenInput.type = 'hidden';
+                        hiddenInput.name = rating_${criterion};
+                        starsContainer.parentElement.appendChild(hiddenInput);
+                    }
+                    hiddenInput.value = rating;
+                });
+
+                // Подсветка при наведении
+                star.addEventListener('mouseover', function() {
+                    const starsContainer = this.parentElement;
+                    const rating = this.getAttribute('data-value');
+                    
+                    starsContainer.querySelectorAll('.star').forEach(s => {
+                        if (s.getAttribute('data-value') <= rating) {
+                            s.classList.add('hover');
+                        } else {
+                            s.classList.remove('hover');
+                        }
+                    });
+                });
+
+                star.addEventListener('mouseout', function() {
+                    const starsContainer = this.parentElement;
+                    starsContainer.querySelectorAll('.star').forEach(s => {
+                        s.classList.remove('hover');
+                    });
+                });
+            });
+        }
+
+        function addToCalendar() {
+            // Простая реализация добавления в календарь
+            const title = 'Запись на шиномонтаж';
+            const location = 'Шиномонтаж "Вилгуд", ул. Тверская, 15';
+            const details = Бронирование: ${document.getElementById('summary-service').textContent};
+            const start = ${bookingData.date}T${bookingData.time}:00;
+            
+            // Создаем .ics файл для скачивания
+            const icsContent = `
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:${title}
+LOCATION:${location}
+DESCRIPTION:${details}
+DTSTART:${start.replace(/-/g, '').replace(/:/g, '')}
+DURATION:PT45M
+END:VEVENT
+END:VCALENDAR
+            `.trim();
+
+            const blob = new Blob([icsContent], { type: 'text/calendar' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'шиномонтаж.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Закрытие модального окна
+        window.onclick = function(event) {
+            const modal = document.getElementById('success-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

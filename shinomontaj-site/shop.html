@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шиномонтаж - Шиномонтаж Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="wheel-icon">🛞</div>
+                <div class="logo-text">
+                    <span>Шиномонтаж</span>
+                    <span class="logo-accent">Online</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="map.html">Назад к карте</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="shop-detail">
+        <div class="container">
+            <div class="shop-header">
+                <div class="shop-gallery">
+                    <div class="main-image">
+                        <img id="main-shop-image" src="" alt="Шиномонтаж">
+                    </div>
+                </div>
+                <div class="shop-info">
+                    <h1 id="shop-name">Шиномонтаж "Вилгуд"</h1>
+                    <div class="shop-meta">
+                        <p class="address">📍 ул. Тверская, 15, Москва</p>
+                        <p class="hours">⏰ 09:00-20:00 (без выходных)</p>
+                        <p class="specialization">
+                            <span class="specialization-tag">🚗 Легковой</span>
+                            <span class="specialization-tag">🚚 Грузовой</span>
+                            <span class="specialization-tag">🏗 Спецтехника</span>
+                        </p>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showBookingModal()">
+                            📅 Забронировать время
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-content">
+                <!-- Умный калькулятор времени -->
+                <div class="time-calculator">
+                    <h2>🕐 Калькулятор времени</h2>
+                    <div class="calculator-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Тип техники</label>
+                                <select id="calc-vehicle-type" onchange="updateTimeCalculation()">
+                                    <option value="light">Легковой автомобиль</option>
+                                    <option value="heavy">Грузовик/Автобус</option>
+                                    <option value="special">Спецтехника</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Количество колес</label>
+                                <input type="number" id="calc-wheel-count" min="1" max="20" value="4" onchange="updateTimeCalculation()">
+                            </div>
+                        </div>
+                        <div class="form-group" id="light-size-group">
+                            <label>Диаметр дисков</label>
+                            <select id="calc-light-size" onchange="updateTimeCalculation()">
+                                <option value="R12-R14">R12-R14 (15-20 мин/колесо)</option>
+                                <option value="R15-R16">R15-R16 (20-25 мин/колесо)</option>
+                                <option value="R17-R18">R17-R18 (25-30 мин/колесо)</option>
+                                <option value="R19-R20">R19-R20 (30-35 мин/колесо)</option>
+                                <option value="R21-R24">R21-R24 (35-40 мин/колесо)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="heavy-size-group" style="display: none;">
+                            <label>Размер шин</label>
+                            <input type="text" id="calc-heavy-size" placeholder="Например: 10.00-20" onchange="updateTimeCalculation()">
+                        </div>
+                        <div class="calculation-result">
+                            <h3>Примерное время: <span id="calculated-time">45-60 минут</span></h3>
+                            <p class="time-note">* Время указано с учетом возможной параллельной работы мастеров</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Детальный прайс-лист -->
+                <div class="pricing-section">
+                    <h2>💎 Прайс-лист</h2>
+                    <div class="price-tabs">
+                        <button class="price-tab active" onclick="showPriceTab('light')">🚗 Легковой</button>
+                        <button class="price-tab" onclick="showPriceTab('heavy')">🚚 Грузовой</button>
+                        <button class="price-tab" onclick="showPriceTab('special')">🏗 Спецтехника</button>
+                    </div>
+
+                    <div class="price-content">
+                        <!-- Легковой прайс -->
+                        <div id="price-light" class="price-table-container">
+                            <table class="price-table">
+                                <thead>
+                                    <tr>
+                                        <th>Услуга</th>
+                                        <th>Диаметр</th>
+                                        <th>Время (1 колесо)</th>
+                                        <th>Время (4 колеса)</th>
+                                        <th>Цена (1 колесо)</th>
+                                        <th>Цена (4 колеса)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Комплексный шиномонтаж</td>
+                                        <td>R12-R14</td>
+                                        <td>15-20 мин</td>
+                                        <td>45-60 мин</td>
+                                        <td>400₽</td>
+                                        <td>1400₽ (1500₽ на сайте)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Комплексный шиномонтаж</td>
+                                        <td>R15-R16</td>
+                                        <td>20-25 мин</td>
+                                        <td>60-75 мин</td>
+                                        <td>450₽</td>
+                                        <td>1600₽ (1700₽ на сайте)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Комплексный шиномонтаж</td>
+                                        <td>R17-R18</td>
+                                        <td>25-30 мин</td>
+                                        <td>75-90 мин</td>
+                                        <td>500₽</td>
+                                        <td>1800₽ (1900₽ на сайте)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ремонт прокола</td>
+                                        <td>Любой</td>
+                                        <td>15 мин</td>
+                                        <td>45 мин</td>
+                                        <td>500₽</td>
+                                        <td>1800₽ (1900₽ на сайте)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Грузовой прайс -->
+                        <div id="price-heavy" class="price-table-container" style="display: none;">
+                            <table class="price-table">
+                                <thead>
+                                    <tr>
+                                        <th>Размер шин</th>
+                                        <th>Время (1 колесо)</th>
+                                        <th>Примерная цена</th>
+                                        <th>Примечание</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>8.25-15, 9.00-20</td>
+                                        <td>25-35 мин</td>
+                                        <td>1500-2000₽</td>
+                                        <td>Грузовики средней тоннажности</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10.00-20, 11.00-20</td>
+                                        <td>35-45 мин</td>
+                                        <td>2000-2500₽</td>
+                                        <td>Фуры, тяжелые грузовики</td>
+                                    </tr>
+                                    <tr>
+                                        <td>12.00-20, 13.00-20</td>
+                                        <td>45-60 мин</td>
+                                        <td>2500-3500₽</td>
+                                        <td>Карьерная техника</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Спецтехника прайс -->
+                        <div id="price-special" class="price-table-container" style="display: none;">
+                            <table class="price-table">
+                                <thead>
+                                    <tr>
+                                        <th>Тип техники</th>
+                                        <th>Размер</th>
+                                        <th>Время (1 колесо)</th>
+                                        <th>Примерная цена</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Трактор МТЗ</td>
+                                        <td>15.5R38, 11.2-20</td>
+                                        <td>40-50 мин</td>
+                                        <td>3000-4000₽</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Экскаватор</td>
+                                        <td>10.00-20, 12.00-20</td>
+                                        <td>50-70 мин</td>
+                                        <td>4000-6000₽</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Комбайн</td>
+                                        <td>18.4R38, 23.1R26</td>
+                                        <td>60-90 мин</td>
+                                        <td>5000-8000₽</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно бронирования -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2>Бронирование времени</h2>
+            
+            <div class="booking-steps">
+                <div class="step active">1. Выбор услуги</div>
+                <div class="step">2. Выбор времени</div>
+                <div class="step">3. Подтверждение</div>
+            </div>
+
+            <div class="booking-form-container">
+                <div class="form-section">
+                    <h3>Выберите услугу</h3>
+                    <div class="form-group">
+                        <label>Тип техники</label>
+                        <select id="booking-vehicle-type" onchange="updateBookingOptions()">
+                            <option value="light">Легковой автомобиль</option>
+                            <option value="heavy">Грузовик/Автобус</option>
+                            <option value="special">Спецтехника</option>
+                        </select>
+                    </div>
+
+                    <div id="booking-light-options">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Количество колес</label>
+                                <select id="booking-wheel-count">
+                                    <option value="1">1 колесо</option>
+                                    <option value="2">2 колеса</option>
+                                    <option value="4" selected>4 колеса</option>
+                                    <option value="5">5 колес (запасное)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Диаметр дисков</label>
+                                <select id="booking-wheel-size">
+                                    <option value="R12-R14">R12-R14</option>
+                                    <option value="R15-R16">R15-R16</option>
+                                    <option value="R17-R18">R17-R18</option>
+                                    <option value="R19-R20">R19-R20</option>
+                                    <option value="R21-R24">R21-R24</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="booking-heavy-options" style="display: none;">
+                        <div class="form-group">
+                            <label>Размер шин</label>
+                            <input type="text" id="booking-tire-size" placeholder="Например: 10.00-20">
+                        </div>
+                        <div class="form-group">
+                            <label>Количество колес</label>
+                            <input type="number" id="booking-heavy-count" min="1" max="20" value="4">
+                        </div>
+                    </div>
+
+                    <div class="time-estimate">
+                        <strong>Примерное время: </strong>
+                        <span id="booking-time-estimate">45-60 минут</span>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Выберите дату и время</h3>
+                    <div class="form-group">
+                        <label>Дата</label>
+                        <input type="date" id="booking-date" min="">
+                    </div>
+                    <div class="form-group">
+                        <label>Время</label>
+                        <div class="time-slots-grid" id="time-slots">
+                            <!-- Слоты времени будут сгенерированы -->
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-continue" onclick="proceedToBookingDetails()">
+                    Продолжить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Логика калькулятора времени
+        function updateTimeCalculation() {
+            const vehicleType = document.getElementById('calc-vehicle-type').value;
+            const wheelCount = parseInt(document.getElementById('calc-wheel-count').value);
+            
+            // Показываем/скрываем поля в зависимости от типа
+            document.getElementById('light-size-group').style.display = 
+                vehicleType === 'light' ? 'block' : 'none';
+            document.getElementById('heavy-size-group').style.display = 
+                vehicleType === 'heavy' ? 'block' : 'none';
+            
+            let timePerWheel = 0;
+            let totalTime = 0;
+            
+            if (vehicleType === 'light') {
+                const size = document.getElementById('calc-light-size').value;
+                // Базовое время в зависимости от диаметра
+                const baseTimes = {
+                    'R12-R14': 18,
+                    'R15-R16': 23,
+                    'R17-R18': 28,
+                    'R19-R20': 33,
+                    'R21-R24': 38
+                };
+                timePerWheel = baseTimes[size] || 25;
+            } else {
+                timePerWheel = vehicleType === 'heavy' ? 35 : 50;
+            }
+            
+            // Учитываем параллельную работу (первые 2 колеса параллельно, остальные последовательно)
+            if (wheelCount <= 2) {
+                totalTime = timePerWheel;
+            } else if (wheelCount <= 4) {
+                totalTime = timePerWheel * 2; // 2 мастера работают параллельно
+            } else {
+                totalTime = timePerWheel * Math.ceil(wheelCount / 2);
+            }
+            
+            // Добавляем 15 минут на подготовку и оформление
+            totalTime += 15;
+            
+            const hours = Math.floor(totalTime / 60);
+            const minutes = totalTime % 60;
+            
+            let timeString = '';
+            if (hours > 0) {
+                timeString = ${hours} ч ${minutes} мин;
+            } else {
+                timeString = ${minutes} мин;
+            }
+            
+            document.getElementById('calculated-time').textContent = timeString;
+        }
+
+        // Переключение табов прайс-листа
+        function showPriceTab(tab) {
+            document.querySelectorAll('.price-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.price-table-container').forEach(c => c.style.display = 'none');
+            
+            document.querySelector(.price-tab:nth-child(${tab === 'light' ? 1 : tab === 'heavy' ? 2 : 3})).classList.add('active');
+            document.getElementById(price-${tab}).style.display = 'block';
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTimeCalculation();
+            // Устанавливаем минимальную дату как сегодня
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('booking-date').min = today;
+        });
+
+        // Логика модального окна бронирования
+        function showBookingModal() {
+            document.getElementById('booking-modal').style.display = 'block';
+            updateBookingOptions();
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').style.display = 'none';
+        }
+
+        function updateBookingOptions() {
+            const vehicleType = document.getElementById('booking-vehicle-type').value;
+            
+            document.getElementById('booking-light-options').style.display = 
+                vehicleType === 'light' ? 'block' : 'none';
+            document.getElementById('booking-heavy-options').style.display = 
+                vehicleType !== 'light' ? 'block' : 'none';
+            
+            updateBookingTimeEstimate();
+        }
+
+        function updateBookingTimeEstimate() {
+            // Аналогично updateTimeCalculation но для формы бронирования
+            updateTimeCalculation(); // Можно переиспользовать
+            document.getElementById('booking-time-estimate').textContent = 
+                document.getElementById('calculated-time').textContent;
+        }
+
+        function proceedToBookingDetails() {
+            // Переход на страницу детального бронирования
+            const vehicleType = document.getElementById('booking-vehicle-type').value;
+            const date = document.getElementById('booking-date').value;
+            
+            if (!date) {
+                alert('Пожалуйста, выберите дату');
+                return;
+            }
+            
+            // Здесь будет переход на booking.html с параметрами
+            window.location.href = booking.html?type=${vehicleType}&date=${date};
+        }
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            const modal = document.getElementById('booking-modal');
+            if (event.target === modal) {
+                closeBookingModal();
+            }
+        }
+    </script>
+</body>
+</html>

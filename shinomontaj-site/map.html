@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта шиномонтажей - Шиномонтаж Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="wheel-icon">🛞</div>
+                <div class="logo-text">
+                    <span>Шиномонтаж</span>
+                    <span class="logo-accent">Online</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="partner.html">Стать партнером</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="map-section">
+        <div class="container">
+            <div class="map-header">
+                <h1>Шиномонтажи в <span id="current-city">Москве</span></h1>
+                <div class="map-controls">
+                    <button id="show-list" class="btn-active">Список</button>
+                    <button id="show-map">Карта</button>
+                </div>
+            </div>
+
+            <div id="map-container" class="map-container">
+                <div id="map" style="width: 100%; height: 500px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #666;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 20px;">🗺</div>
+                        <h3>Карта шиномонтажей</h3>
+                        <p>Здесь будет Яндекс.Карта с метками шиномонтажей</p>
+                        <p><small>Для подключения карты нужен API ключ</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="shops-list" class="shops-list">
+                <!-- Список будет заполнен через JavaScript -->
+            </div>
+
+            <div id="no-shops" class="no-shops" style="display: none;">
+                <h2>В этом городе пока нет шиномонтажей</h2>
+                <p>Но вы можете стать первым партнером!</p>
+                <a href="partner.html" class="btn-cta" id="become-partner-btn">
+                    Стать партнером
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Данные шиномонтажей
+        const shopsData = {
+            'Москва': [
+                {
+                    id: 1,
+                    name: 'Шиномонтаж "Вилгуд"',
+                    address: 'ул. Тверская, 15',
+                    rating: 4.8,
+                    reviews: 127,
+                    services: ['Шиномонтаж', 'Хранение шин', 'Правка дисков'],
+                    image: 'https://images.unsplash.com/photo-1603712610494-8b6f65d75853?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                    workingHours: '09:00-20:00',
+                    priceExample: 'R17 комплекс: 2000₽ (1900₽ + 100₽ бронь)'
+                },
+                {
+                    id: 2,
+                    name: 'Автосервис "Колесо"',
+                    address: 'пр. Мира, 45',
+                    rating: 4.5,
+                    reviews: 89,
+                    services: ['Шиномонтаж', 'Ремонт проколов', 'Балансировка'],
+                    image: 'https://images.unsplash.com/photo-1563720223480-85c2b096b432?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                    workingHours: '08:00-21:00',
+                    priceExample: 'R14 комплекс: 1600₽ (1500₽ + 100₽ бронь)'
+                }
+            ],
+            'Санкт-Петербург': [
+                {
+                    id: 3,
+                    name: 'Шиномонтаж "Нева"',
+                    address: 'Невский пр., 100',
+                    rating: 4.7,
+                    reviews: 94,
+                    services: ['Шиномонтаж', 'Хранение шин'],
+                    image: 'https://images.unsplash.com/photo-1603712610494-8b6f65d75853?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                    workingHours: '09:00-19:00',
+                    priceExample: 'R16 комплекс: 1800₽ (1700₽ + 100₽ бронь)'
+                }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const city = urlParams.get('city');
+            const currentCityElement = document.getElementById('current-city');
+            const shopsList = document.getElementById('shops-list');
+            const noShops = document.getElementById('no-shops');
+            const becomePartnerBtn = document.getElementById('become-partner-btn');
+
+            if (city) {
+                currentCityElement.textContent = city;
+                becomePartnerBtn.href = partner.html?city=${encodeURIComponent(city)};
+                
+                if (shopsData[city] && shopsData[city].length > 0) {
+                    // Показываем шиномонтажи
+                    shopsList.innerHTML = shopsData[city].map(shop => `
+                        <div class="shop-card">
+                            <div class="shop-image">
+                                <img src="${shop.image}" alt="${shop.name}">
+                            </div>
+                            <div class="shop-info">
+                                <h3>${shop.name}</h3>
+                                <p class="shop-address">📍 ${shop.address}</p>
+                                <p class="shop-hours">⏰ ${shop.workingHours}</p>
+                                <div class="shop-rating">
+                                    <span class="rating-stars">⭐ ${shop.rating}</span>
+                                    <span class="reviews">(${shop.reviews} отзывов)</span>
+                                </div>
+                                <div class="price-example">
+                                    <strong>${shop.priceExample}</strong>
+                                </div>
+                                <div class="shop-services">
+                                    ${shop.services.map(service => <span class="service-tag">${service}</span>).join('')}
+                                </div>
+                                <a href="shop.html?id=${shop.id}&city=${city}" class="btn-book">
+                                    Выбрать время
+                                    <span class="btn-arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    shopsList.style.display = 'grid';
+                    noShops.style.display = 'none';
+                } else {
+                    // Нет шиномонтажей
+                    shopsList.style.display = 'none';
+                    noShops.style.display = 'block';
+                }
+            }
+
+            // Переключение между картой и списком
+            document.getElementById('show-list').addEventListener('click', function() {
+                document.getElementById('map-container').style.display = 'none';
+                document.getElementById('shops-list').style.display = 'grid';
+                this.classList.add('btn-active');
+                document.getElementById('show-map').classList.remove('btn-active');
+            });
+
+            document.getElementById('show-map').addEventListener('click', function() {
+                document.getElementById('map-container').style.display = 'block';
+                document.getElementById('shops-list').style.display = 'none';
+                this.classList.add('btn-active');
+                document.getElementById('show-list').classList.remove('btn-active');
+            });
+        });
+    </script>
+</body>
+</html>
